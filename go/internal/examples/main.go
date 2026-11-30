@@ -4,6 +4,8 @@ import (
 	"container/list"
 	"fmt"
 	"time"
+
+	"github.com/justinbather/lru"
 )
 
 func main() {
@@ -49,12 +51,6 @@ type item struct {
 	createdAt time.Time
 }
 
-type Lru interface {
-	Get(key string) (string, bool)
-	Put(key string, value string)
-	Len() int
-}
-
 type cache struct {
 	cap int
 	ttl time.Duration
@@ -64,7 +60,7 @@ type cache struct {
 	lru *list.List
 }
 
-func New(capacity int, ttl time.Duration, now func() time.Time) Lru {
+func New(capacity int, ttl time.Duration, now func() time.Time) lru.Lru {
 	return &cache{
 		cap: capacity,
 		now: now,
